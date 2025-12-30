@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1671.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="it"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Menu Fisso Pro v4&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root { --primary: #ff4757; --secondary: #2f3542; --google-blue: #4285F4; --bg: #f1f2f6; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: -apple-system, sans-serif; margin: 0; background: var(--bg); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#map { flex-grow: 1; z-index: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bottom-sheet {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px 20px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 -5px 15px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 55vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn { border: none; padding: 15px; border-radius: 12px; width: 100%; font-weight: bold; font-size: 16px; margin: 5px 0; cursor: pointer; color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-add { background: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-google { background: var(--google-blue); display: flex; align-items: center; justify-content: center; gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-geo { background: #3498db; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-save { background: var(--secondary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-delete { background: #ff4757; padding: 5px 10px; font-size: 11px; width: auto; float: right; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.category-tag {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tag-carne { background: #e67e22; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tag-pesce { background: #3498db; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tag-vegan { background: #27ae60; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tag-glutenfree { background: #9b59b6; } /* Viola per Gluten Free */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, select { width: 100%; padding: 12px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="map"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bottom-sheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="view-home"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-add" onclick="mostraAggiungi()"&gt;+ SEGNALA NUOVO MENU&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-google" onclick="cercaSuGoogleMaps()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;img src="https://www.google.com/favicon.ico" width="18"&gt; CERCA ALTRI SU GOOGLE MAPS</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin: 15px 0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;small&gt;Filtra Prezzo Max: &lt;b id="valP"&gt;35&lt;/b&gt;€&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="range" min="10" max="60" value="35" oninput="filtra(this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="lista"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="view-add" style="display:none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Nuova Segnalazione&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="n" placeholder="Nome Ristorante"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="number" id="p" placeholder="Prezzo Menu (€)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="cat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="carne"&gt;<span class="s1">🥩</span> Menu Carne&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="pesce"&gt;<span class="s1">🐟</span> Menu Pesce&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="vegan"&gt;<span class="s1">🥗</span> Menu Vegano&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="glutenfree"&gt;<span class="s1">🌾</span> Gluten Free / Celiaci&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-geo" onclick="usaPosizione()"&gt;<span class="s1">📍</span> Rileva mia Posizione&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-save" onclick="salva()"&gt;Conferma e Pubblica&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn" style="background:#ccc; color:#333" onclick="mostraHome()"&gt;Annulla&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let map = L.map('map').setView([45.4642, 9.1900], 13);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let ristoranti = JSON.parse(localStorage.getItem('menuProV4')) || [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let markers = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let tempLat, tempLng;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const icone = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>carne: 'orange',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pesce: 'blue',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>vegan: 'green',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>glutenfree: 'violet'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function creaIcona(colore) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new L.Icon({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${colore}.png`,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function mostraAggiungi() { document.getElementById('view-home').style.display='none'; document.getElementById('view-add').style.display='block'; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function mostraHome() { document.getElementById('view-home').style.display='block'; document.getElementById('view-add').style.display='none'; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function usaPosizione() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>navigator.geolocation.getCurrentPosition(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tempLat = p.coords.latitude; tempLng = p.coords.longitude;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>map.setView([tempLat, tempLng], 15);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Posizione acquisita!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, () =&gt; alert("Attiva il GPS"));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function salva() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const r = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>nome: document.getElementById('n').value,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>prezzo: parseFloat(document.getElementById('p').value),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>categoria: document.getElementById('cat').value,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lat: tempLat, lng: tempLng,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: Date.now()</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!r.nome || !r.lat) return alert("Manca nome o posizione!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ristoranti.push(r);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem('menuProV4', JSON.stringify(ristoranti));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mostraHome();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aggiornaVista(document.getElementById('valP').innerText);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function eliminaRistorante(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(confirm("Vuoi eliminare questo ristorante?")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ristoranti = ristoranti.filter(r =&gt; r.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem('menuProV4', JSON.stringify(ristoranti));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>aggiornaVista(document.getElementById('valP').innerText);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function filtra(v) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('valP').innerText = v;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>aggiornaVista(v);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function cercaSuGoogleMaps() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const q = encodeURIComponent("ristoranti menu fisso senza glutine");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let url = `https://www.google.com/maps/search/${q}/`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (tempLat &amp;&amp; tempLng) url += `@${tempLat},${tempLng},15z`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.open(url, '_blank');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function aggiornaVista(maxP) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const lista = document.getElementById('lista');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lista.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>markers.forEach(m =&gt; map.removeLayer(m));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>markers = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ristoranti.filter(r =&gt; r.prezzo &lt;= maxP).forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const m = L.marker([r.lat, r.lng], {icon: creaIcona(icone[r.categoria])})</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>.addTo(map).bindPopup(`&lt;b&gt;${r.nome}&lt;/b&gt;&lt;br&gt;${r.prezzo}€`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>markers.push(m);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>lista.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="btn btn-delete" onclick="eliminaRistorante(${r.id})"&gt;ELIMINA&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="category-tag tag-${r.categoria}"&gt;${r.categoria}&lt;/span&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;strong&gt;${r.nome}&lt;/strong&gt; — ${r.prezzo}€</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>aggiornaVista(35);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
